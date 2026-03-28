@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Étudier en France</title>
+
+<style>
+:root{
+--bg:#0b1220;
+--card:#111827;
+--text:white;
+--primary:#38bdf8;
+}
+
+.light{
+--bg:#f3f4f6;
+--card:#ffffff;
+--text:#111;
+}
+
+body{
+margin:0;
+font-family:Arial;
+background:var(--bg);
+color:var(--text);
+transition:0.4s;
+}
+
+/* NAV */
+header{
+position:fixed;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:#000a;
+z-index:1000;
+}
+
+nav a{
+color:var(--text);
+margin:10px;
+text-decoration:none;
+}
+
+.controls span{
+cursor:pointer;
+margin:5px;
+font-size:18px;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1529070538774-1843cb3265df") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:45px;
+}
+
+/* SECTIONS */
+section{
+padding:100px 30px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+/* TITRES */
+.title{
+text-align:center;
+font-size:32px;
+font-weight:bold;
+color:var(--primary);
+margin-bottom:40px;
+position:relative;
+}
+
+.title::after{
+content:"";
+width:80px;
+height:4px;
+background:var(--primary);
+display:block;
+margin:10px auto;
+border-radius:5px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+/* CARD */
+.card{
+background:var(--card);
+padding:20px;
+border-radius:10px;
+opacity:0;
+transform:translateY(30px);
+transition:0.5s;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* BUTTON */
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:8px 12px;
+background:var(--primary);
+color:white;
+border-radius:6px;
+text-decoration:none;
+}
+
+/* QUIZ */
+button{
+padding:10px;
+border:none;
+margin:5px;
+border-radius:8px;
+cursor:pointer;
+}
+.yes{background:green;color:white}
+.no{background:red;color:white}
+
+/* VIDEO */
+iframe{
+width:100%;
+height:250px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>🇫🇷 <span data-key="site_name">Étudier en France</span></div>
+
+<nav>
+<a href="#home" data-key="nav_home">Accueil</a>
+<a href="#intro" data-key="nav_intro">Introduction</a>
+<a href="#req" data-key="nav_req">Conditions</a>
+<a href="#steps" data-key="nav_steps">Étapes</a>
+<a href="#docs" data-key="nav_docs">Documents</a>
+<a href="#types" data-key="nav_types">Types</a>
+<a href="#benefits" data-key="nav_benefits">Avantages</a>
+<a href="#sch" data-key="nav_sch">Bourses</a>
+<a href="#profile" data-key="nav_profile">Profil</a>
+<a href="#quiz" data-key="nav_quiz">Test</a>
+<a href="#videos" data-key="nav_videos">Vidéos</a>
+</nav>
+
+<div class="controls">
+<span onclick="setLang('fr')">🇫🇷</span>
+<span onclick="setLang('en')">🇬🇧</span>
+<span onclick="setLang('ar')">🇪🇬</span>
+<span onclick="toggleMode()">🌙</span>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div>
+<h1 data-key="hero_title">Étudier en France</h1>
+<p data-key="hero_desc">Bourses pour étudiants internationaux</p>
+</div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="intro">
+<h2 class="title" data-key="intro_title">📌 Introduction</h2>
+<div class="grid">
+<div class="card" data-key="intro_text"></div>
+<div class="card" data-key="intro_card1">🎓 Éducation mondiale</div>
+<div class="card" data-key="intro_card2">💰 Frais réduits</div>
+<div class="card" data-key="intro_card3">✈️ Voyage en Europe</div>
+<div class="card" data-key="intro_card4">🏠 Résidence après études</div>
+</div>
+</section>
+
+<!-- CONDITIONS -->
+<section id="req">
+<h2 class="title" data-key="req_title">📋 Conditions</h2>
+<div class="grid">
+<div class="card" data-key="req1">🎓 Baccalauréat</div>
+<div class="card" data-key="req2">🛂 Passeport</div>
+<div class="card" data-key="req3">📚 Niveau de langue</div>
+<div class="card" data-key="req4">🎯 Motivation</div>
+<div class="card" data-key="req5">⚠️ Niveau B1/B2</div>
+</div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+<h2 class="title" data-key="steps_title">🪜 Étapes</h2>
+<div class="grid">
+<div class="card" data-key="step1">1️⃣ Apprendre le français</div>
+<div class="card" data-key="step2">2️⃣ Campus France</div>
+<div class="card" data-key="step3">3️⃣ Choisir l’université</div>
+<div class="card" data-key="step4">4️⃣ Préparer les documents</div>
+<div class="card" data-key="step5">5️⃣ Entretien</div>
+<div class="card" data-key="step6">6️⃣ Admission</div>
+<div class="card" data-key="step7">7️⃣ Visa</div>
+<div class="card" data-key="step8">8️⃣ Voyage</div>
+</div>
+</section>
+
+<!-- DOCUMENTS -->
+<section id="docs">
+<h2 class="title" data-key="docs_title">📂 Documents</h2>
+<div class="grid">
+<div class="card" data-key="doc1">📄 Certificat</div>
+<div class="card" data-key="doc2">📊 Relevé de notes</div>
+<div class="card" data-key="doc3">🛂 Passeport</div>
+<div class="card" data-key="doc4">📝 CV</div>
+<div class="card" data-key="doc5">💌 Lettre de motivation</div>
+<div class="card" data-key="doc6">📸 Photo</div>
+</div>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+<h2 class="title" data-key="types_title">🎓 Types de bourses</h2>
+<div class="grid">
+<div class="card" data-key="type1">France Excellence</div>
+<div class="card" data-key="type2">Campus France</div>
+<div class="card" data-key="type3">Bourses d’universités</div>
+</div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+<h2 class="title" data-key="benefits_title">✨ Avantages</h2>
+<div class="grid">
+<div class="card" data-key="benefit1">💰 Faible coût</div>
+<div class="card" data-key="benefit2">💼 Travail étudiant</div>
+<div class="card" data-key="benefit3">🏠 Résidence</div>
+<div class="card" data-key="benefit4">🌍 Diplôme reconnu</div>
+</div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="sch">
+<h2 class="title" data-key="sch_title">💰 Bourses disponibles</h2>
+
+<div class="grid">
+<div class="card">
+<b data-key="sch1">France Excellence</b>
+<a class="btn" href="https://www.campusfrance.org/en/france-excellence">Voir</a>
+</div>
+
+<div class="card">
+<b data-key="sch2">Bourse Eiffel</b>
+<a class="btn" href="https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence">Voir</a>
+</div>
+
+<div class="card">
+<b data-key="sch3">Campus France</b>
+<a class="btn" href="https://www.campusfrance.org/en">Voir</a>
+</div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<h2 class="title" data-key="quiz_title">🧠 Test d’éligibilité</h2>
+
+<div class="card">
+<p data-key="q1">Baccalauréat?</p>
+<button class="yes" onclick="add(1)">Oui</button>
+<button class="no" onclick="add(0)">Non</button>
+
+<p data-key="q2">Langue?</p>
+<button class="yes" onclick="add(1)">Oui</button>
+<button class="no" onclick="add(0)">Non</button>
+
+<p data-key="q3">Motivation?</p>
+<button class="yes" onclick="add(1)">Oui</button>
+<button class="no" onclick="add(0)">Non</button>
+
+<div id="result"></div>
+</div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+<h2 class="title" data-key="videos_title">🎥 Vidéos</h2>
+<div class="grid">
+<iframe src="https://www.youtube.com/embed/3ez80gT_s6s"></iframe>
+<iframe src="https://www.youtube.com/embed/Kc6SlyNxa24"></iframe>
+<iframe src="https://www.youtube.com/embed/edwDEQJ7AGw"></iframe>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+<h2 class="title" data-key="profile_title">👤 Profil</h2>
+<div class="card">
+<p data-key="p1">Nom: Asmaa Mohamed Fekry</p>
+<p data-key="p2">Niveau: Université</p>
+<p data-key="p3">Compétences: Web Development</p>
+<p data-key="p4">Projet: Site Étudier en France</p>
+</div>
+</section>
+
+<script>
+
+const translations={
+fr:{
+site_name:"Étudier en France",
+nav_home:"Accueil",
+nav_intro:"Introduction",
+nav_req:"Conditions",
+nav_steps:"Étapes",
+nav_docs:"Documents",
+nav_types:"Types",
+nav_benefits:"Avantages",
+nav_sch:"Bourses",
+nav_profile:"Profil",
+nav_quiz:"Test",
+nav_videos:"Vidéos",
+
+hero_title:"Étudier en France",
+hero_desc:"Bourses pour étudiants internationaux",
+
+intro_title:"📌 Introduction",
+intro_text:"La France offre des opportunités d’études avec des bourses complètes ou partielles.",
+intro_card1:"🎓 Éducation mondiale",
+intro_card2:"💰 Frais réduits",
+intro_card3:"✈️ Voyage en Europe",
+intro_card4:"🏠 Résidence après études",
+
+req_title:"📋 Conditions",
+req1:"🎓 Baccalauréat",
+req2:"🛂 Passeport",
+req3:"📚 Niveau de langue",
+req4:"🎯 Motivation",
+req5:"⚠️ Niveau B1/B2",
+
+steps_title:"🪜 Étapes",
+step1:"1️⃣ Apprendre le français",
+step2:"2️⃣ Campus France",
+step3:"3️⃣ Choisir l’université",
+step4:"4️⃣ Préparer les documents",
+step5:"5️⃣ Entretien",
+step6:"6️⃣ Admission",
+step7:"7️⃣ Visa",
+step8:"8️⃣ Voyage",
+
+docs_title:"📂 Documents",
+doc1:"📄 Certificat",
+doc2:"📊 Relevé de notes",
+doc3:"🛂 Passeport",
+doc4:"📝 CV",
+doc5:"💌 Lettre de motivation",
+doc6:"📸 Photo",
+
+types_title:"🎓 Types de bourses",
+type1:"France Excellence",
+type2:"Campus France",
+type3:"Bourses d’universités",
+
+benefits_title:"✨ Avantages",
+benefit1:"💰 Faible coût",
+benefit2:"💼 Travail étudiant",
+benefit3:"🏠 Résidence",
+benefit4:"🌍 Diplôme reconnu",
+
+sch_title:"💰 Bourses disponibles",
+sch1:"France Excellence",
+sch2:"Bourse Eiffel",
+sch3:"Campus France",
+
+quiz_title:"🧠 Test d’éligibilité",
+q1:"Baccalauréat?",
+q2:"Langue?",
+q3:"Motivation?",
+
+profile_title:"👤 Profil",
+p1:"Nom: Asmaa Mohamed Fekry",
+p2:"Niveau: Université",
+p3:"Compétences: Web Development",
+p4:"Projet: Site Étudier en France",
+
+videos_title:"🎥 Vidéos"
+},
+
+en:{
+site_name:"Study in France",
+nav_home:"Home",
+nav_intro:"Introduction",
+nav_req:"Requirements",
+nav_steps:"Steps",
+nav_docs:"Documents",
+nav_types:"Types",
+nav_benefits:"Benefits",
+nav_sch:"Scholarships",
+nav_profile:"Profile",
+nav_quiz:"Test",
+nav_videos:"Videos",
+
+hero_title:"Study in France",
+hero_desc:"Scholarships for international students",
+
+intro_title:"Introduction",
+intro_text:"France offers many scholarship opportunities for students.",
+intro_card1:"Global education",
+intro_card2:"Reduced fees",
+intro_card3:"Travel in Europe",
+intro_card4:"Residence after studies",
+
+req_title:"Requirements",
+req1:"High school diploma",
+req2:"Passport",
+req3:"Language level",
+req4:"Motivation",
+req5:"B1/B2 level",
+
+steps_title:"Steps",
+step1:"Learn French",
+step2:"Campus France",
+step3:"Choose university",
+step4:"Prepare documents",
+step5:"Interview",
+step6:"Admission",
+step7:"Visa",
+step8:"Travel",
+
+docs_title:"Documents",
+doc1:"Certificate",
+doc2:"Transcript",
+doc3:"Passport",
+doc4:"CV",
+doc5:"Motivation letter",
+doc6:"Photo",
+
+types_title:"Scholarship types",
+type1:"France Excellence",
+type2:"Campus France",
+type3:"University scholarships",
+
+benefits_title:"Benefits",
+benefit1:"Low cost",
+benefit2:"Student work",
+benefit3:"Housing",
+benefit4:"Recognized degree",
+
+sch_title:"Available scholarships",
+sch1:"France Excellence",
+sch2:"Eiffel Scholarship",
+sch3:"Campus France",
+
+quiz_title:"Eligibility Test",
+q1:"High school diploma?",
+q2:"Language?",
+q3:"Motivation?",
+
+profile_title:"Profile",
+p1:"Name: Asmaa Mohamed Fekry",
+p2:"Level: University",
+p3:"Skills: Web Development",
+p4:"Project: Study in France site",
+
+videos_title:"Videos"
+},
+
+ar:{
+site_name:"الدراسة في فرنسا",
+nav_home:"الرئيسية",
+nav_intro:"مقدمة",
+nav_req:"الشروط",
+nav_steps:"الخطوات",
+nav_docs:"المستندات",
+nav_types:"الأنواع",
+nav_benefits:"المزايا",
+nav_sch:"المنح",
+nav_profile:"الملف",
+nav_quiz:"اختبار",
+nav_videos:"فيديوهات",
+
+hero_title:"الدراسة في فرنسا",
+hero_desc:"منح للطلاب الدوليين",
+
+intro_title:"مقدمة",
+intro_text:"فرنسا توفر فرص ومنح دراسية متعددة للطلاب.",
+intro_card1:"تعليم عالمي",
+intro_card2:"رسوم منخفضة",
+intro_card3:"السفر في أوروبا",
+intro_card4:"الإقامة بعد الدراسة",
+
+req_title:"الشروط",
+req1:"شهادة الثانوية",
+req2:"جواز السفر",
+req3:"مستوى اللغة",
+req4:"الدافع",
+req5:"مستوى B1/B2",
+
+steps_title:"الخطوات",
+step1:"تعلم الفرنسية",
+step2:"كامبوس فرانس",
+step3:"اختيار الجامعة",
+step4:"تحضير المستندات",
+step5:"المقابلة",
+step6:"القبول",
+step7:"التأشيرة",
+step8:"السفر",
+
+docs_title:"المستندات",
+doc1:"الشهادة",
+doc2:"كشف الدرجات",
+doc3:"جواز السفر",
+doc4:"السيرة الذاتية",
+doc5:"خطاب الدافع",
+doc6:"صورة",
+
+types_title:"أنواع المنح",
+type1:"فرنسا إكسلانس",
+type2:"كامبوس فرانس",
+type3:"منح الجامعات",
+
+benefits_title:"المزايا",
+benefit1:"تكلفة منخفضة",
+benefit2:"عمل طلابي",
+benefit3:"سكن",
+benefit4:"شهادة معترف بها",
+
+sch_title:"المنح المتاحة",
+sch1:"فرنسا إكسلانس",
+sch2:"منحة إيفل",
+sch3:"كامبوس فرانس",
+
+quiz_title:"اختبار الأهلية",
+q1:"شهادة ثانوية؟",
+q2:"اللغة؟",
+q3:"الدافع؟",
+
+profile_title:"الملف الشخصي",
+p1:"الاسم: أسماء",
+p2:"المستوى: الجامعة",
+p3:"المهارات: تطوير ويب",
+p4:"المشروع: موقع الدراسة في فرنسا",
+
+videos_title:"فيديوهات"
+}
+};
+
+function setLang(lang){
+document.querySelectorAll("[data-key]").forEach(el=>{
+const key=el.dataset.key;
+if(translations[lang][key]){
+el.innerText=translations[lang][key];
+}
+});
+}
+
+function toggleMode(){
+document.body.classList.toggle("light");
+}
+
+let score=0;
+function add(v){
+score+=v;
+document.getElementById("result").innerText=
+score>=2 ? "Bonne chance 🚀" : "Améliore ton profil";
+}
+
+const cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+cards.forEach(c=>{
+if(c.getBoundingClientRect().top<window.innerHeight-50){
+c.classList.add("show");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
